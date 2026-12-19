@@ -487,7 +487,7 @@ export default function App() {
             {/* 60% Stage / 40% Pro Studio Inspector Split */}
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
               {/* Left/Center 60% Interactive Parking Stage */}
-              <section className="xl:col-span-7 flex flex-col gap-4">
+              <section className="min-w-0 xl:col-span-7 flex flex-col gap-4">
                 <ParkingStage
                   ports={activePorts}
                   bays={bays}
@@ -516,7 +516,7 @@ export default function App() {
               </section>
 
               {/* Right 40% Pro Studio Inspector (3 Tabs) */}
-              <aside className="xl:col-span-5 surface-card p-4 flex flex-col gap-3.5">
+              <aside className="min-w-0 xl:col-span-5 surface-card p-3 sm:p-4 flex flex-col gap-3.5">
                 {/* Segmented Tab Bar */}
                 <div className="relative grid grid-cols-3 p-1 rounded-xl bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.06]">
                   {(

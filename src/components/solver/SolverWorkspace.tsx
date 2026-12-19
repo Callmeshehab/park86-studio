@@ -186,7 +186,7 @@ export const SolverWorkspace: React.FC<SolverWorkspaceProps> = React.memo(({
       ) : (
         <div className="print-container-reset grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Left Column: 6-Category Selector + Inputs + 1-Click Practice Examples (Hidden in Print) */}
-          <aside className="no-print lg:col-span-5 space-y-4">
+          <aside className="no-print min-w-0 lg:col-span-5 space-y-4">
         {/* Category Selector Grid */}
         <div className="surface-card p-4">
           <div className="flex items-center justify-between mb-1">
@@ -654,7 +654,7 @@ export const SolverWorkspace: React.FC<SolverWorkspaceProps> = React.memo(({
       </aside>
 
       {/* Right Column: Live A4 Academic Solution Paper & PDF Studio */}
-      <main className="print-container-reset lg:col-span-7">
+      <main className="print-container-reset min-w-0 lg:col-span-7">
         <AcademicPaper
           meta={meta}
           onMetaChange={setMeta}

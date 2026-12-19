@@ -11,19 +11,19 @@ interface DosConsoleProps {
 export const DosConsole: React.FC<DosConsoleProps> = ({ logs, onClear }) => {
   return (
     <div className="surface-card overflow-hidden">
-      <div className="px-4 py-2.5 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-2 bg-[#FAFAFC] dark:bg-[#11131A]">
-        <div className="flex items-center gap-2.5">
+      <div className="px-3 sm:px-4 py-2.5 border-b border-black/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-2 bg-[#FAFAFC] dark:bg-[#11131A]">
+        <div className="flex items-center gap-2 min-w-0">
           {/* macOS-style terminal dots */}
           <div className="hidden sm:flex items-center gap-1.5 mr-1">
             <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
           </div>
-          <Terminal className="w-4 h-4 text-[#0071E3]" />
-          <span className="font-chalk-title text-[14px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <Terminal className="w-4 h-4 text-[#0071E3] shrink-0" />
+          <span className="font-chalk-title text-[13.5px] sm:text-[14px] font-bold text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
             DOS Console &amp; I/O Bus Monitor
           </span>
-          <span className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-[#6E6E73] dark:text-[#A1A1AA]">
+          <span className="hidden sm:inline font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-[#6E6E73] dark:text-[#A1A1AA] shrink-0">
             INT 21h · emu8086.io
           </span>
         </div>
@@ -65,7 +65,7 @@ export const DosConsole: React.FC<DosConsoleProps> = ({ logs, onClear }) => {
                 >
                   {entry.kind === 'dos' ? 'INT21' : entry.kind === 'io' ? 'I/O' : 'SYS'}
                 </span>
-                <span className="text-white/90 break-words">{entry.message}</span>
+                <span className="text-white/90 min-w-0 break-words">{entry.message}</span>
               </motion.div>
             ))}
           </AnimatePresence>
