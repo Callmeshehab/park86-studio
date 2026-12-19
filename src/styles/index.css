@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Patrick Hand', cursive, system-ui, sans-serif;
+    letter-spacing: 0.015em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(244, 241, 232, 0.18);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(244, 241, 232, 0.34);
+  }
+}
+
+/* Light Mode: Engineering Sketchbook Paper | Dark Mode (Default): Velvet Slate Chalkboard */
+.park-canvas {
+  background-color: #f6f4ee;
+  background-image:
+    radial-gradient(rgba(20, 22, 29, 0.045) 1px, transparent 1px),
+    radial-gradient(at 8% 0%, rgba(124, 196, 250, 0.13) 0px, transparent 36%),
+    radial-gradient(at 92% 4%, rgba(123, 227, 181, 0.11) 0px, transparent 34%),
+    radial-gradient(at 52% 100%, rgba(255, 139, 123, 0.08) 0px, transparent 42%);
+  background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.dark .park-canvas {
+  background-color: #12151c;
+  background-image:
+    radial-gradient(rgba(244, 241, 232, 0.05) 1px, transparent 1px),
+    radial-gradient(at 10% 0%, rgba(124, 196, 250, 0.08) 0px, transparent 40%),
+    radial-gradient(at 90% 4%, rgba(123, 227, 181, 0.07) 0px, transparent 38%),
+    radial-gradient(at 50% 100%, rgba(253, 224, 141, 0.045) 0px, transparent 44%);
+  background-size: 28px 28px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Hand-Ruled Chalkboard / Sketchbook Card Panels */
+.surface-card {
+  @apply bg-[#FCFBF8]/95 dark:bg-[#191D26]/95 border-[1.5px] border-dashed border-[#1B1F27]/[0.16] dark:border-[#F4F1E8]/[0.17] rounded-2xl transition-all duration-300;
+  box-shadow:
+    0 2px 6px rgba(20, 22, 29, 0.03),
+    0 10px 26px -8px rgba(20, 22, 29, 0.06);
+}
+
+.dark .surface-card {
+  box-shadow:
+    inset 0 1px 0 rgba(244, 241, 232, 0.045),
+    0 12px 30px -10px rgba(0, 0, 0, 0.52);
+}
+
+/* Velvet Slate Chalkboard Stage Surface */
+.chalkboard-surface {
+  background: radial-gradient(circle at 30% 25%, #232833 0%, #191d25 58%, #13161d 100%);
+  border: 1.5px dashed rgba(244, 241, 232, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 38px -12px rgba(0, 0, 0, 0.55);
+}
+
+.frosted-header {
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+}
+
+/* ============================================================================
+   Unified 3-Tier Chalkboard Typography System
+   - .font-chalk-display -> Chalkduster (Selective main headings & titles)
+   - .font-chalk-title   -> Patrick Hand (Primary UI, buttons, nav, labels)
+   - .font-chalk-data    -> Kalam (Sensor readings, numbers, technical notes)
+   ============================================================================ */
+.font-chalk-display {
+  font-family: 'Chalkduster', 'Fredericka the Great', 'Patrick Hand', cursive;
+  letter-spacing: 0.02em;
+}
+
+.font-chalk-title {
+  font-family: 'Patrick Hand', cursive, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-chalk-note,
+.font-chalk-data {
+  font-family: 'Kalam', 'Patrick Hand', cursive;
+  letter-spacing: 0.015em;
+}
+
+/* Calm Chalk Range Slider (Zero Neon) */
+input[type="range"].apple-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 7px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].apple-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #f4f1e8;
+  border: 2.5px solid #1b1f27;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type="range"].apple-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].apple-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #f4f1e8;
+  border: 2.5px solid #1b1f27;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+/* KaTeX alignment polish */
+.katex-display {
+  margin: 0.5rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+.katex {
+  font-size: 1.02em;
+}

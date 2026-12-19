@@ -1,0 +1,109 @@
+/* ============================================================================
+   Park86 Studio — A4 University Academic Print & PDF Stylesheet
+   Park86 Studio — A4 Formal Engineering & Microprocessor Solution Sheet
+   Forces pure white A4 block-flow layout & formal typography regardless of theme.
+   ============================================================================ */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm 12mm 12mm 12mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  html.dark,
+  body,
+  #root,
+  .park-canvas,
+  .dark .park-canvas {
+    display: block !important;
+    min-height: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111827 !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif !important;
+    font-size: 9.8pt !important;
+    letter-spacing: normal !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide all interactive studio chrome, tabs, forms & nav */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Collapse flex/grid wrappers to pure block flow so Chromium paginates cleanly from Page 1 */
+  .print-container-reset,
+  .academic-paper-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Ensure academic paper fills cleanly without borders or elevation shadows */
+  .academic-print-root {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif !important;
+  }
+
+  /* Allow question blocks to flow immediately below the letterhead on Page 1 */
+  .academic-question-block {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    padding: 12px 14px !important;
+    margin-bottom: 12px !important;
+    border: 1px solid #d1d5db !important;
+    background: #ffffff !important;
+  }
+
+  /* Keep individual steps, equations, tables, and final answer boxes intact */
+  .academic-step-card,
+  .academic-final-box,
+  .academic-print-root tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .academic-print-root h2,
+  .academic-print-root h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .academic-final-box {
+    border: 1.5px solid #111827 !important;
+    background: #f8fafc !important;
+  }
+
+  .academic-page-footer {
+    margin-top: 12px !important;
+    font-size: 8.5pt !important;
+    color: #4b5563 !important;
+    border-top: 1px solid #e5e7eb !important;
+    padding-top: 6px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+}

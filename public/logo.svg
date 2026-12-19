@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- Velvet Matte Slate Chalkboard Squircle Backdrop -->
+    <radialGradient id="slate-board" cx="38%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#272C36" />
+      <stop offset="58%" stop-color="#1B1F27" />
+      <stop offset="100%" stop-color="#13161C" />
+    </radialGradient>
+
+    <!-- Subtle Chalk Dust Board Grain -->
+    <filter id="board-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="11" result="noise" />
+      <feColorMatrix
+        type="matrix"
+        values="0 0 0 0 0.92
+                0 0 0 0 0.93
+                0 0 0 0 0.96
+                0 0 0 0.045 0"
+        in="noise"
+        result="dust"
+      />
+      <feComposite in="dust" in2="SourceGraphic" operator="atop" />
+    </filter>
+
+    <!-- Authentic Dry Pastel Chalk Texture Filter (Organic Rough Edges + Powdery Breaks) -->
+    <filter id="chalk-texture" x="-8%" y="-8%" width="116%" height="116%">
+      <!-- Medium organic hand-wobble -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="7" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4.8" xChannelSelector="R" yChannelSelector="G" result="roughened" />
+      <!-- Fine powdery chalk grain mask -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="4" seed="23" result="grain" />
+      <feColorMatrix
+        type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 2.1 -0.42"
+        in="grain"
+        result="grainAlpha"
+      />
+      <feComposite in="roughened" in2="grainAlpha" operator="in" result="chalked" />
+      <!-- Blend slightly with roughened base so strokes stay rich and readable at small sizes -->
+      <feMerge>
+        <feMergeNode in="roughened" />
+        <feMergeNode in="chalked" />
+      </feMerge>
+    </filter>
+
+    <!-- Soft Dusty Chalk Smudge Filter for Pastel Highlights -->
+    <filter id="chalk-smudge" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="5" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="1.2" />
+    </filter>
+
+    <clipPath id="squircle-clip">
+      <rect x="20" y="20" width="472" height="472" rx="114" ry="114" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle-clip)">
+    <!-- Matte Slate Chalkboard Base -->
+    <rect x="20" y="20" width="472" height="472" fill="url(#slate-board)" />
+    <rect x="20" y="20" width="472" height="472" fill="url(#slate-board)" filter="url(#board-grain)" />
+
+    <!-- Soft Finger-Smudged Chalk Pastel Wash Inside the Car Body (Human Sketch Charm) -->
+    <g filter="url(#chalk-smudge)" opacity="0.24">
+      <path
+        d="M 118 268 C 164 198, 256 184, 344 218 C 384 234, 408 258, 396 278 C 354 288, 166 286, 118 268 Z"
+        fill="#7CC4FA"
+      />
+      <path
+        d="M 218 202 C 266 192, 314 202, 336 226 C 292 232, 232 230, 218 202 Z"
+        fill="#FDE08D"
+      />
+    </g>
+
+    <!-- Main Hand-Drawn Chalk Artwork Layer -->
+    <g filter="url(#chalk-texture)">
+      <!-- Playful Hand-Sketched Coral & Butter-Yellow Chalk Arcs Above Roof (Smart Sensor Waves) -->
+      <path
+        d="M 164 168 C 210 132, 286 128, 342 163"
+        stroke="#FF8B7B"
+        stroke-width="11"
+        stroke-linecap="round"
+        opacity="0.94"
+      />
+      <path
+        d="M 172 173 C 218 140, 282 136, 334 166"
+        stroke="#FF8B7B"
+        stroke-width="4"
+        stroke-linecap="round"
+        opacity="0.5"
+      />
+      <path
+        d="M 196 140 C 234 119, 278 120, 316 138"
+        stroke="#FDE08D"
+        stroke-width="8.5"
+        stroke-linecap="round"
+        opacity="0.92"
+      />
+
+      <!-- Expressive Human Hand-Drawn Creamy White Chalk Car Silhouette (Primary Pass) -->
+      <path
+        d="M 92 287
+           C 84 270, 95 245, 122 232
+           C 158 214, 193 177, 252 175
+           C 305 173, 338 200, 365 221
+           C 396 227, 425 242, 427 267
+           C 428 286, 412 296, 384 295"
+        stroke="#F6F3EB"
+        stroke-width="14.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Loose Secondary Human Over-Sketch Pass (Authentic Hand-Drawn Rhythm) -->
+      <path
+        d="M 98 282
+           C 93 266, 104 247, 130 236
+           C 164 218, 199 182, 256 180
+           C 302 179, 334 205, 360 225
+           C 390 231, 418 245, 420 266"
+        stroke="#F6F3EB"
+        stroke-width="5"
+        stroke-linecap="round"
+        opacity="0.55"
+      />
+
+      <!-- Hand-Drawn Sky-Blue Pastel Chalk Cabin Window Loop -->
+      <path
+        d="M 168 231
+           C 199 199, 239 193, 281 198
+           C 307 201, 326 213, 339 227
+           C 286 234, 212 236, 166 232"
+        stroke="#7CC4FA"
+        stroke-width="9.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Quick Human Window Diagonal Chalk Hatching Accent -->
+      <path
+        d="M 244 205 L 231 224 M 262 206 L 250 224"
+        stroke="#7CC4FA"
+        stroke-width="4.5"
+        stroke-linecap="round"
+        opacity="0.65"
+      />
+
+      <!-- Gentle Pastel Side Character Chalk Stroke -->
+      <path
+        d="M 128 261 C 204 252, 304 254, 386 264"
+        stroke="#F6F3EB"
+        stroke-width="5.5"
+        stroke-linecap="round"
+        opacity="0.4"
+      />
+
+      <!-- Hand-Drawn Chassis Sill Between Wheels -->
+      <path
+        d="M 196 296 C 234 294, 274 297, 312 295"
+        stroke="#F6F3EB"
+        stroke-width="13.5"
+        stroke-linecap="round"
+      />
+
+      <!-- Rear Hand-Drawn Chalk Wheel (Loose Organic Loop + Sky-Blue Chalk Hub) -->
+      <path
+        d="M 159 262
+           C 178 261, 191 276, 190 295
+           C 189 313, 174 326, 156 325
+           C 137 324, 125 309, 127 291
+           C 129 273, 144 261, 163 263"
+        stroke="#F6F3EB"
+        stroke-width="13"
+        stroke-linecap="round"
+      />
+      <circle cx="158" cy="294" r="10.5" fill="#7CC4FA" />
+
+      <!-- Front Hand-Drawn Chalk Wheel (Loose Organic Loop + Coral Chalk Hub) -->
+      <path
+        d="M 351 262
+           C 370 262, 383 277, 381 296
+           C 379 314, 364 326, 346 325
+           C 328 323, 317 308, 319 290
+           C 321 272, 336 261, 355 263"
+        stroke="#F6F3EB"
+        stroke-width="13"
+        stroke-linecap="round"
+      />
+      <circle cx="350" cy="294" r="10.5" fill="#FF8B7B" />
+
+      <!-- Warm Butter-Yellow Chalk Headlight Dab + Tiny Motion Rays -->
+      <circle cx="409" cy="264" r="7.5" fill="#FDE08D" />
+      <path
+        d="M 432 258 L 444 254 M 434 270 L 446 272"
+        stroke="#FDE08D"
+        stroke-width="5.5"
+        stroke-linecap="round"
+        opacity="0.82"
+      />
+
+      <!-- Expressive Mint-Green Pastel Chalk Road Underline (Hand-Drawn Loose Double Pass) -->
+      <path
+        d="M 94 348 C 186 337, 326 338, 418 349"
+        stroke="#7BE3B5"
+        stroke-width="12"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 118 358 C 204 350, 312 350, 392 357"
+        stroke="#7BE3B5"
+        stroke-width="5"
+        stroke-linecap="round"
+        opacity="0.48"
+      />
+    </g>
+  </g>
+
+  <!-- Subtle Luxury Top-Light Squircle Rim -->
+  <rect
+    x="20.75"
+    y="20.75"
+    width="470.5"
+    height="470.5"
+    rx="113.25"
+    ry="113.25"
+    stroke="#FFFFFF"
+    stroke-opacity="0.12"
+    stroke-width="1.5"
+  />
+</svg>

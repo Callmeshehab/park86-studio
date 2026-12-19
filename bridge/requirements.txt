@@ -1,0 +1,1 @@
+# Park86 Studio — bridge/bridge.py uses 100% Python 3.12 standard library (zero pip packages required).
