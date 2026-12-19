@@ -4,8 +4,8 @@
   "description": "Intel 8086 Smart Parking Co-Simulator & ECE301/ECE401 Academic Studio",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#09090B",
-  "theme_color": "#0A0D16",
+  "background_color": "#12151C",
+  "theme_color": "#12151C",
   "icons": [
     {
       "src": "/icon-192.png",

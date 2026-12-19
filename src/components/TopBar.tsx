@@ -113,7 +113,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   packetCount,
 }) => {
   return (
-    <header className="no-print sticky top-0 z-40 frosted-header bg-[#F6F4EE]/92 dark:bg-[#12151C]/92 border-b border-dashed border-[#1B1F27]/15 dark:border-[#F6F3EB]/15">
+    <header className="no-print sticky top-0 z-40 pt-[env(safe-area-inset-top)] frosted-header bg-[#F6F4EE]/92 dark:bg-[#12151C]/92 border-b border-dashed border-[#1B1F27]/15 dark:border-[#F6F3EB]/15">
       <div className="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-x-2.5 gap-y-2">
         {/* Column 1: Brand Identity */}
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 justify-self-start">

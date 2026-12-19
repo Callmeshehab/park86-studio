@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import {
   Play,
   Pause,
@@ -99,7 +99,7 @@ function highlightAsmLine(line: string): React.ReactNode {
   );
 }
 
-export const AssemblyIDE: React.FC<AssemblyIDEProps> = ({
+export const AssemblyIDE: React.FC<AssemblyIDEProps> = React.memo(({
   code,
   onCodeChange,
   presetId,
@@ -118,7 +118,16 @@ export const AssemblyIDE: React.FC<AssemblyIDEProps> = ({
   syncMessage,
   bridgeConnected,
 }) => {
-  const lines = code.split('\n');
+  // Memoize syntax highlighting so 20Hz CPU ticks NEVER re-run 158 regex passes per frame!
+  const highlightedLines = useMemo(
+    () => code.split('\n').map((line) => highlightAsmLine(line)),
+    [code],
+  );
+  const errorLineSet = useMemo(
+    () => new Set(diagnostics.map((d) => d.lineNumber)),
+    [diagnostics],
+  );
+  const clockPct = Math.round(((clockHz - 1) / 29) * 100);
   const preRef = useRef<HTMLDivElement>(null);
 
   const handleDownloadAsm = () => {
@@ -178,9 +187,11 @@ export const AssemblyIDE: React.FC<AssemblyIDEProps> = ({
           </button>
         </div>
 
-        {/* Clock Speed Control */}
-        <div className="flex items-center gap-2 text-[11px] font-mono text-[#6E6E73] dark:text-[#A1A1AA]">
-          <span>Clock</span>
+        {/* Sleek Custom Studio Clock Speed Control */}
+        <div className="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end min-w-[175px]">
+          <span className="font-chalk-title text-[12px] font-bold text-[#6E6E73] dark:text-[#B4B0A4] shrink-0">
+            Clock
+          </span>
           <input
             type="range"
             min={1}
@@ -188,9 +199,12 @@ export const AssemblyIDE: React.FC<AssemblyIDEProps> = ({
             value={clockHz}
             aria-label="Virtual 8086 Clock Frequency"
             onChange={(e) => onClockHzChange(Number(e.target.value))}
-            className="w-20 accent-[#0071E3]"
+            className="clock-slider flex-1 sm:w-24 max-w-[150px]"
+            style={{
+              background: `linear-gradient(to right, #7BE3B5 0%, #7CC4FA ${clockPct}%, rgba(148,163,184,0.22) ${clockPct}%, rgba(148,163,184,0.22) 100%)`,
+            }}
           />
-          <span className="w-10 text-right font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <span className="font-chalk-data text-[12px] font-bold px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#F4F1E8] min-w-[44px] text-center shrink-0">
             {clockHz}Hz
           </span>
         </div>
@@ -255,10 +269,10 @@ export const AssemblyIDE: React.FC<AssemblyIDEProps> = ({
           aria-hidden="true"
           className="absolute inset-0 overflow-hidden pointer-events-none py-2.5"
         >
-          {lines.map((line, i) => {
+          {highlightedLines.map((rendered, i) => {
             const lineNum = i + 1;
             const isExec = activeLine === lineNum;
-            const hasErr = diagnostics.some((d) => d.lineNumber === lineNum);
+            const hasErr = errorLineSet.has(lineNum);
             return (
               <div
                 key={i}
@@ -281,7 +295,7 @@ export const AssemblyIDE: React.FC<AssemblyIDEProps> = ({
                 >
                   {lineNum}
                 </span>
-                <span className="flex-1">{highlightAsmLine(line) || ' '}</span>
+                <span className="flex-1">{rendered || ' '}</span>
               </div>
             );
           })}
@@ -324,5 +338,5 @@ export const AssemblyIDE: React.FC<AssemblyIDEProps> = ({
       )}
     </div>
   );
-};
+});
 

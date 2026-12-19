@@ -111,9 +111,21 @@ export default function App() {
     }, 480);
   }, []);
 
-  // Sync dark mode class on <html>
+  // Sync dark mode class, native browser theme-color (iOS Safari/Chrome status bar), and overscroll background
   useEffect(() => {
+    const bgHex = darkMode ? '#12151C' : '#F6F4EE';
     document.documentElement.classList.toggle('dark', darkMode);
+    document.documentElement.style.backgroundColor = bgHex;
+    document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light';
+    document.body.style.backgroundColor = bgHex;
+
+    let metaTheme = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null;
+    if (!metaTheme) {
+      metaTheme = document.createElement('meta');
+      metaTheme.name = 'theme-color';
+      document.head.appendChild(metaTheme);
+    }
+    metaTheme.setAttribute('content', bgHex);
   }, [darkMode]);
 
   // Sync mute state
@@ -174,30 +186,44 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Virtual 8086 Execution Clock (Automatically pauses ticks when viewing Academic Studio so Page 2 stays 120fps!)
+  // Virtual 8086 Execution Clock
+  // - Pauses automatically on Academic Studio tab for 120fps switching
+  // - On touch/mobile devices, executes full CPU steps while throttling idle React snapshot commits
+  //   (still commits instantaneously whenever ANY I/O port writes!) for silky smooth mobile scrolling
   useEffect(() => {
     if (workspace !== 'parking' || engineMode !== 'virtual' || !isRunning) return;
-    const intervalMs = Math.max(33, Math.round(1000 / Math.max(1, clockHz)));
-    const stepsPerTick = clockHz <= 6 ? 1 : clockHz <= 15 ? 3 : 6;
+    const isTouchDevice =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024);
+    const intervalMs = Math.max(isTouchDevice ? 80 : 33, Math.round(1000 / Math.max(1, clockHz)));
+    const stepsPerTick = clockHz <= 6 ? 1 : clockHz <= 15 ? 3 : isTouchDevice ? 8 : 6;
+    let tickCounter = 0;
 
     const timer = window.setInterval(() => {
       const cpu = cpuRef.current;
       if (cpu.halted) {
         setIsRunning(false);
+        setSnapshot(cpu.getSnapshot());
         return;
       }
+      let portChanged = false;
       for (let i = 0; i < stepsPerTick; i++) {
         if (!cpu.step()) break;
-        // Pause batch right after a stepper write so user sees every coil animate
-        if (cpu.lastIoEvent?.port === 7 && cpu.lastIoEvent.direction === 'OUT') {
-          break;
+        if (cpu.lastIoEvent?.direction === 'OUT') {
+          portChanged = true;
+          if (cpu.lastIoEvent.port === 7) break;
         }
       }
-      setSnapshot(cpu.getSnapshot());
+      tickCounter++;
+      // Always commit immediately on any hardware OUT event or when inspecting CPU/Decoder;
+      // on mobile idle IDE view, throttle visual line highlight commits to ~4Hz to keep scrolling 120fps
+      if (!isTouchDevice || portChanged || inspectorTab !== 'ide' || tickCounter % 3 === 0) {
+        setSnapshot(cpu.getSnapshot());
+      }
     }, intervalMs);
 
     return () => window.clearInterval(timer);
-  }, [workspace, engineMode, isRunning, clockHz]);
+  }, [workspace, engineMode, isRunning, clockHz, inspectorTab]);
 
   // Live emu8086 WebSocket Bridge lifecycle
   useEffect(() => {
