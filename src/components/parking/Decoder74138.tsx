@@ -488,7 +488,7 @@ export const Decoder74138: React.FC<Decoder74138Props> = ({ ports, lastIoEvent }
       </div>
 
       {/* Clickable emu8086.io Port Monitor Table */}
-      <div className="rounded-xl border border-dashed border-[#1B1F27]/15 dark:border-[#F6F3EB]/16 overflow-hidden">
+      <div className="rounded-xl border border-dashed border-[#1B1F27]/15 dark:border-[#F6F3EB]/16 overflow-x-auto">
         <table className="w-full text-left font-mono text-[11px]">
           <thead className="bg-[#F5F3EC] dark:bg-[#13161E] text-[#6E6E73] dark:text-[#A1A1AA] border-b border-dashed border-[#1B1F27]/12 dark:border-[#F6F3EB]/12">
             <tr>

@@ -363,7 +363,7 @@ export const AcademicPaper: React.FC<AcademicPaperProps> = ({
         className="academic-print-root bg-white text-[#111827] rounded-2xl border border-black/[0.09] shadow-apple-lg p-6 sm:p-8"
       >
         {/* University Letterhead */}
-        <header className="flex items-center justify-between gap-4 pb-4 border-b-2 border-[#111827]">
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 border-b-2 border-[#111827]">
           <div className="flex items-center gap-3.5">
             <img
               src="/logo.svg"
@@ -450,7 +450,7 @@ export const AcademicPaper: React.FC<AcademicPaperProps> = ({
                       {step.explanation}
                     </p>
                     {step.latex && (
-                      <div className="my-2 px-3 py-2 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB]">
+                      <div className="my-2 px-3 py-2 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] overflow-x-auto">
                         <KatexBlock latex={step.latex} />
                       </div>
                     )}
@@ -496,7 +496,7 @@ export const AcademicPaper: React.FC<AcademicPaperProps> = ({
               </div>
 
               {/* Boxed Final Answer */}
-              <div className="academic-final-box mt-4 rounded-xl border-2 border-[#111827] bg-[#F8FAFC] px-4 py-3">
+              <div className="academic-final-box mt-4 rounded-xl border-2 border-[#111827] bg-[#F8FAFC] px-4 py-3 overflow-x-auto">
                 <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#0071E3] mb-1">
                   Final Answer — {item.finalAnswerTitle}
                 </div>

@@ -349,12 +349,12 @@ export const ParkingStage: React.FC<ParkingStageProps> = ({
                   : 'Zero packages needed (pure Python). Restart via Park86 Studio shortcut to auto-start bridge.'}
               </span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
               {bridgeStatus === 'connected' ? (
                 <button
                   type="button"
                   onClick={onLaunchEmu8086}
-                  className="h-8 px-3 rounded-lg bg-[#146C2E] hover:bg-[#115E27] dark:bg-[#7BE3B5] dark:hover:bg-[#95EAC5] text-white dark:text-[#13161D] font-chalk-title text-[12.5px] font-bold flex items-center gap-1.5 shadow-sm transition-colors"
+                  className="w-full sm:w-auto justify-center h-8 px-3 rounded-lg bg-[#146C2E] hover:bg-[#115E27] dark:bg-[#7BE3B5] dark:hover:bg-[#95EAC5] text-white dark:text-[#13161D] font-chalk-title text-[12.5px] font-bold flex items-center gap-1.5 shadow-sm transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   Open in emu8086
@@ -369,13 +369,13 @@ export const ParkingStage: React.FC<ParkingStageProps> = ({
         )}
       </AnimatePresence>
 
-      {/* 1. Calm Unified Telemetry Header Strip (Single Scannable Row with Expressive Pip-86 Mascot) */}
-      <div className="surface-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      {/* 1. Calm Unified Telemetry Header Strip (Mobile & iPad Responsive Row with Expressive Pip-86 Mascot) */}
+      <div className="surface-card px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2.5 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <Mascot86
             pose={emergencyFlag || fullFlag || heatAlert ? 'alert' : 'ready'}
-            size={44}
-            className="text-[#1D1D1F] dark:text-[#F4F1E8]"
+            size={40}
+            className="text-[#1D1D1F] dark:text-[#F4F1E8] shrink-0"
           />
           <div className="min-w-0">
             <AnimatePresence mode="wait">
@@ -385,7 +385,7 @@ export const ParkingStage: React.FC<ParkingStageProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.18 }}
-                className={`font-chalk-display text-[14.5px] sm:text-[15.5px] tracking-wide truncate ${toneText}`}
+                className={`font-chalk-display text-[13px] sm:text-[15.5px] tracking-wide leading-snug ${toneText}`}
               >
                 {bannerText}
               </motion.div>

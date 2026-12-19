@@ -233,6 +233,7 @@ export const AssemblyIDE: React.FC<AssemblyIDEProps> = ({
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Run in emu8086</span>
+            <span className="sm:hidden">emu8086</span>
           </button>
 
           <button
@@ -247,7 +248,7 @@ export const AssemblyIDE: React.FC<AssemblyIDEProps> = ({
       </div>
 
       {/* Dual-Layer Syntax-Highlighted Editor */}
-      <div className="relative flex-1 min-h-[340px] max-h-[470px] rounded-xl overflow-hidden border border-black/[0.08] dark:border-white/[0.08] bg-[#FAFAFC] dark:bg-[#0C0D10] font-mono text-[12px] leading-[21px]">
+      <div className="relative flex-1 min-h-[260px] sm:min-h-[340px] max-h-[470px] rounded-xl overflow-hidden border border-black/[0.08] dark:border-white/[0.08] bg-[#FAFAFC] dark:bg-[#0C0D10] font-mono text-[12px] leading-[21px]">
         {/* Highlighted Underlay */}
         <div
           ref={preRef}

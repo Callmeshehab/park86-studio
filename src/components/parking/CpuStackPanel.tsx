@@ -161,7 +161,7 @@ export const CpuStackPanel: React.FC<CpuStackPanelProps> = ({
           <div className="font-chalk-title text-[13px] font-bold text-[#6E6E73] dark:text-[#B4B0A4] mb-2">
             Exact Byte Map in emu8086.io
           </div>
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             {LIVE_BUS_PORTS.map((row) => {
               const v = p[row.port] ?? 0;
               return (
@@ -283,7 +283,7 @@ export const CpuStackPanel: React.FC<CpuStackPanelProps> = ({
       </div>
 
       {/* Index & Pointer Registers */}
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {pointerRegs.map((reg) => {
           const val = snapshot.regs[reg.name];
           const changed = changedKeys.has(reg.name);
@@ -313,7 +313,7 @@ export const CpuStackPanel: React.FC<CpuStackPanelProps> = ({
         <div className="font-chalk-title text-[13px] font-bold text-[#6E6E73] dark:text-[#A1A1AA] mb-2">
           8086 Status Flags (FLAGS)
         </div>
-        <div className="grid grid-cols-6 gap-1.5">
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
           {FLAG_META.map((f) => {
             const active = snapshot.flags[f.key] === 1;
             return (

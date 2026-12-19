@@ -136,10 +136,10 @@ export const SolverWorkspace: React.FC<SolverWorkspaceProps> = React.memo(({
     'mt-1 w-full h-10 px-3 rounded-xl bg-[#F5F5F7] dark:bg-[#0D0E12] border border-black/[0.08] dark:border-white/[0.09] font-mono text-[13px] text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]';
 
   return (
-    <div className="print-container-reset max-w-[1600px] mx-auto px-4 sm:px-6 py-5 space-y-5">
-      {/* Executive 3-Tab Sub-Navigation (Hidden in Print) */}
+    <div className="print-container-reset max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-5 space-y-4 sm:space-y-5">
+      {/* Executive 3-Tab Sub-Navigation (Responsive Mobile Stack / iPad & Desktop Pill, Hidden in Print) */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center p-1 rounded-2xl bg-black/[0.05] dark:bg-white/[0.06] border border-dashed border-[#1B1F27]/15 dark:border-[#F4F1E8]/15">
+        <div className="grid grid-cols-1 sm:inline-flex w-full sm:w-auto items-center p-1 rounded-2xl bg-black/[0.05] dark:bg-white/[0.06] border border-dashed border-[#1B1F27]/15 dark:border-[#F4F1E8]/15 gap-1 sm:gap-0">
           {(
             [
               { id: 'solver', label: '8086 Problem Solver & PDF', icon: Calculator },

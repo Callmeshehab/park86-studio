@@ -461,7 +461,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col park-canvas text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors">
+    <div className="min-h-screen overflow-x-hidden flex flex-col park-canvas text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors">
       <TopBar
         workspace={workspace}
         onWorkspaceChange={setWorkspace}
@@ -482,7 +482,7 @@ export default function App() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.14 }}
-          className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 space-y-4"
+          className="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-5 lg:px-6 py-3.5 sm:py-5 space-y-4"
         >
             {/* 60% Stage / 40% Pro Studio Inspector Split */}
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
@@ -554,7 +554,7 @@ export default function App() {
                 </div>
 
                 {/* Active Inspector View with Smooth Animated Transitions */}
-                <div className="min-h-[540px]">
+                <div className="min-h-[420px] xl:min-h-[540px]">
                   <AnimatePresence mode="wait">
                     {inspectorTab === 'ide' && (
                       <motion.div
